@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@keyframes anova-aurora {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-48%, -52%) scale(1.08) rotate(8deg);
+    opacity: 0.78;
+  }
+}
+
+.anova-glow-orb {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 680px;
+  height: 360px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.34) 0%,
+    rgba(79, 70, 229, 0.20) 42%,
+    rgba(14, 165, 233, 0.08) 68%,
+    transparent 70%
+  );
+  filter: blur(65px);
+  pointer-events: none;
+  animation: anova-aurora 9s ease-in-out infinite;
+  z-index: 0;
+}
