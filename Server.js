@@ -1,26 +1,24 @@
 require('dotenv').config();
-const app = require('./src/app');
+const http = require('http');
 const morgan = require('morgan');
-const bucket = require('./src/services/tockenbucket');
+const app = require('./src/app');
+const ConnectDB = require('./src/db/db');
+const initSocketServer = require('./src/sockets/socket-server');
+require('./src/services/tockenbucket');
+
 app.use(morgan('dev'));
 
+const PORT = process.env.PORT || 5000;
+const httpServer = http.createServer(app);
 
-
-
-const ConnectDB = require('./src/db/db');
-
-
-const initSocketServer = require('./src/sockets/socket-server');
-
-
-const httpserver = require('http').createServer(app);
-ConnectDB().then(() => {
-  initSocketServer(httpserver)
-  httpserver.listen(process.env.PORT, () => {
-    console.log("Connected");
+ConnectDB()
+  .then(() => {
+    initSocketServer(httpServer);
+    httpServer.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Database connection failed:', err);
+    process.exit(1);
   });
-
-}).catch(err => console.log(err));
-
-
-
